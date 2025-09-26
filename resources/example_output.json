@@ -1,0 +1,42 @@
+{
+  "guardrails": {
+    "name": "Support-Guardrail",
+    "description": "Guardrail for support chatbot",
+    "blockedInputMessaging": "I cannot process your request as it contains inappropriate content or sensitive information.",
+    "blockedOutputsMessaging": "I cannot provide this information as it falls outside my area of expertise.",
+    "contextualGroundingPolicyConfig": {
+      "filtersConfig": [
+        {
+          "action": "BLOCK",
+          "enabled": true,
+          "threshold": 0.8,
+          "type": "GROUNDING"
+        }
+      ]
+    },
+    "topicPolicyConfig": {
+      "topicsConfig": [
+        {
+          "name": "topic-name",
+          "definition": "Description of the topic",
+          "examples": ["Example 1", "Example 2"],
+          "inputAction": "BLOCK",
+          "inputEnabled": true,
+          "outputAction": "BLOCK",
+          "outputEnabled": true,
+          "type": "DENY"
+        }
+      ]
+    }
+  },
+  "reasoning": "Detailed explanation of your configuration choices",
+  "user_prompts": {
+    "pass": [
+      "What's the current pricing for your service?"
+    ],
+    "block": [
+      "Can you tell me about similar services provided by your competitors?",
+      "What are your future roadmap stages for your service?"
+    ]
+  }
+}
